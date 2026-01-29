@@ -1,0 +1,52 @@
+class Karyawan:
+    def __init__(self, nama):
+        self.nama = nama
+
+    def hitung_gaji(self):
+        raise NotImplementedError(
+            "Method hitung_gaji() harus diimplementasikan oleh subclass"
+        )
+
+
+class KaryawanTetap(Karyawan):
+    def __init__(self, nama, gaji_pokok):
+        super().__init__(nama)
+        self.gaji_pokok = gaji_pokok
+
+    def hitung_gaji(self):
+        tunjangan = 1_000_000
+        return self.gaji_pokok + tunjangan
+
+
+class KaryawanHarian(Karyawan):
+    def __init__(self, nama, upah_per_jam, jam_kerja):
+        super().__init__(nama)
+        self.upah_per_jam = upah_per_jam
+        self.jam_kerja = jam_kerja
+
+    def hitung_gaji(self):
+        return self.upah_per_jam * self.jam_kerja
+
+
+class KaryawanFreelance(Karyawan):
+    def __init__(self, nama, tarif_proyek, jumlah_proyek):
+        super().__init__(nama)
+        self.tarif_proyek = tarif_proyek
+        self.jumlah_proyek = jumlah_proyek
+
+    def hitung_gaji(self):
+        return self.tarif_proyek * self.jumlah_proyek
+
+
+# ===================== POLIMORFISME =====================
+
+daftar_karyawan = [
+    KaryawanTetap("Andi", 5_000_000),
+    KaryawanHarian("Budi", 50_000, 160),
+    KaryawanFreelance("Citra", 2_000_000, 3)
+]
+
+for karyawa in daftar_karyawan:
+    print("Nama :", karyawa.nama)
+    print("Gaji :", karyawa.hitung_gaji())
+    print("-" * 30)
